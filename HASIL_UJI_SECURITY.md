@@ -119,3 +119,4 @@ Aplikasi **KampusBite** dinyatakan **lulus seluruh kriteria pengujian keamanan i
 1. Mengganti nilai `JWT_SECRET` pada file `.env` produksi dengan string acak dengan entropi tinggi (minimal 64 karakter acak).
 2. Memastikan `DATABASE_URL` menggunakan akun database khusus dengan hak akses terbatas (*principle of least privilege*), bukan menggunakan superuser `root`.
 3. Menjalankan aplikasi di balik reverse proxy dengan HTTPS/TLS aktif (misalnya Nginx atau Caddy) untuk mengamankan data in-transit.
+

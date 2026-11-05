@@ -187,3 +187,4 @@ Seluruh kriteria tugas:
 5. **Build:** Vite build selesai dalam < 1 detik.
 6. **Deploy:** Struktur direktori produksi (`dist/`) dan server API terkonfigurasi.
 7. **Unit Test:** Seluruh 84 skenario unit test berstatus **ALL PASSED**.
+

@@ -29,3 +29,4 @@ export function SafeLog(level, message, meta = {}) {
   }
   return logLine;
 }
+
