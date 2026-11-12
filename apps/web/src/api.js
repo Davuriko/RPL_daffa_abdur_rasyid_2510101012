@@ -1,4 +1,8 @@
-const BaseUrl = import.meta.env.VITE_API_URL ?? "http://localhost:4000/api";
+const BaseUrl =
+  import.meta.env.VITE_API_URL ??
+  (typeof window !== "undefined" && window.location.pathname.includes("/kampusbite")
+    ? "/kampusbite/api"
+    : "http://localhost:4000/api");
 
 export const TokenKey = "kampusbite_token";
 

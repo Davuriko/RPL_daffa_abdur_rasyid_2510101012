@@ -88,12 +88,19 @@ KampusBite/
 │   └── shared/                 # Shared Library antar-workspace
 │       ├── src/                # Enums, Constants, Formatters, Helper WhatsApp Link
 │       └── tests/              # 8 Skenario pengujian unit shared library
+├── deploy/                     # Konfigurasi deployment VPS / RPi / Orange Pi
+│   ├── nginx/nginx.conf        # Nginx reverse proxy HTTPS subpath /kampusbite
+│   ├── setup-vps-rpi.sh        # Skrip otomasi instalasi 1-klik
+│   ├── kampusbite-api.service  # Systemd daemon service
+│   └── docker-compose.prod.yml # Production multi-container stack
+├── docs/screenshots/           # Bukti tangkapan layar antarmuka online
 ├── docker-compose.yml          # Konfigurasi container database MySQL 8.0
 ├── package.json                # Root workspace configuration & scripts
 ├── HowToRun.md                 # Petunjuk teknis menjalankan aplikasi
 ├── checklist_mvp.md            # Checklist fitur lengkap & status uji unit
 ├── HASIL_UJI_SECURITY.md       # Laporan lengkap audit keamanan OWASP
 ├── LOG_DAN_PENANGANAN_ERROR.md # Dokumentasi log aman & katalog penanganan error
+├── LAPORAN_DEPLOYMENT_P9.md    # Laporan deployment P9 (VPS / SBC, URL, screenshot, test/build)
 └── demo.mp4                    # Video rekaman demonstrasi alur penuh aplikasi
 ```
 
@@ -215,6 +222,20 @@ Aplikasi dapat diakses melalui browser:
 - **API Health Check:** [http://localhost:4000/health](http://localhost:4000/health)
 
 *(Opsional: Jalankan secara terpisah menggunakan `npm run dev:api` atau `npm run dev:web`).*
+
+---
+
+## 🌐 Deployment Produksi (VPS / Raspberry Pi / Orange Pi)
+
+Aplikasi KampusBite dirancang untuk berjalan di server virtual (**VPS**) maupun komputer mini papan tunggal (**Single Board Computer / SBC**) seperti Raspberry Pi dan Orange Pi dengan format akses **`https://<ip>/kampusbite`**.
+
+Panduan lengkap, tautan reviewer, screenshot aplikasi online, dan hasil test/build tersedia di:  
+👉 **[Laporan Lengkap Tugas P9 Deployment (LAPORAN_DEPLOYMENT_P9.md)](LAPORAN_DEPLOYMENT_P9.md)**
+
+Skrip otomasi 1-klik tersedia di:
+```bash
+sudo bash deploy/setup-vps-rpi.sh
+```
 
 ---
 
