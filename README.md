@@ -22,6 +22,7 @@
 8. [Pengujian Otomatis (Unit Testing)](#-pengujian-otomatis-unit-testing)
 9. [Hasil Uji Keamanan](#-hasil-uji-keamanan)
 10. [Troubleshooting & Solusi Masalah](#-troubleshooting--solusi-masalah)
+11. [Bahan Presentasi Proyek Akhir](#-bahan-presentasi-proyek-akhir)
 
 ---
 
@@ -343,3 +344,88 @@ Untuk detail hasil analisis kerentanan, mitigasi CVE, dan catatan perubahan arsi
    - *Solusi:* Jalankan `npm run prisma:generate --workspace @kampus-bite/api` untuk meregenerasi client Prisma.
 4. **Menghentikan Database Docker:**
    - *Solusi:* Jalankan `npm run db:down`.
+
+---
+
+## 🎤 Bahan Presentasi Proyek Akhir
+
+Bagian ini merangkum bahan presentasi Rekayasa Perangkat Lunak. Sesuaikan durasi dan tambahkan bukti UAT berdasarkan hasil uji pengguna yang benar-benar dilakukan.
+
+### Slide 1 — KampusBite: Marketplace Kuliner Kampus
+
+**Subjudul:** Menghubungkan mahasiswa penjual dengan pembeli di lingkungan kampus.
+
+**Narasi:** KampusBite adalah marketplace kuliner kampus yang membantu civitas akademika menemukan makanan dari penjual sekitar, sekaligus membantu mahasiswa wirausaha mengelola menu dan pesanan.
+
+### Slide 2 — Masalah dan Pengguna Sasaran
+
+- Promosi makanan di grup WhatsApp mudah tertimbun.
+- Mahasiswa penjual memiliki keterbatasan waktu dan modal untuk membuka lapak fisik.
+- Pembeli kesulitan menemukan menu dan penjual kuliner kampus dalam satu tempat.
+- **Pembeli:** mahasiswa, dosen, dan staf kampus.
+- **Penjual:** mahasiswa yang menjalankan usaha makanan atau minuman.
+- **Admin:** pengelola yang memantau pengguna dan memverifikasi toko.
+
+KampusBite menyediakan katalog dan pencarian menu terpusat, checkout yang diteruskan ke WhatsApp penjual, serta dashboard penjual dan admin.
+
+### Slide 3 — Fitur Selesai dan Capaian MVP
+
+| Pengguna | Fitur inti |
+| --- | --- |
+| Pembeli | Katalog, filter dan pencarian, keranjang, checkout WhatsApp, lacak pesanan, ulasan dan rating |
+| Penjual | Dashboard, kelola menu dan stok, buka/tutup toko, proses status pesanan |
+| Admin | Statistik, verifikasi toko, pemantauan pengguna |
+
+Fitur inti tersebut ditandai selesai pada [checklist MVP](checklist_mvp.md). Gunakan screenshot [katalog](docs/screenshots/01_katalog_menu_online.png), [checkout](docs/screenshots/02_checkout_whatsapp_online.png), dan [dashboard penjual](docs/screenshots/04_dashboard_penjual_online.png) sebagai bukti visual.
+
+### Slide 4 — Arsitektur Aplikasi
+
+```text
+Pembeli / Penjual / Admin
+            |
+            v
+Frontend SPA (Vite, HTML, CSS, JavaScript)
+            | HTTP
+            v
+Backend REST API (Node.js + Express)
+            | Prisma ORM
+            v
+        MySQL Database
+
+Checkout -> Pesan terformat -> WhatsApp penjual
+```
+
+**Narasi:** Pengguna berinteraksi melalui frontend. Frontend mengirim permintaan ke REST API; API menjalankan aturan bisnis dan membaca atau menyimpan data melalui Prisma ke MySQL. Saat checkout, aplikasi juga membuat pesan WhatsApp terstruktur untuk penjual.
+
+### Slide 5 — Demo Langsung
+
+**Alur utama:**
+1. Buka katalog, cari atau filter menu.
+2. Tambahkan menu ke keranjang dan tunjukkan subtotal.
+3. Isi nama, nomor WhatsApp, dan lokasi antar.
+4. Buat pesanan dan tunjukkan pesan atau tautan WhatsApp yang disiapkan.
+5. Buka menu lacak pesanan untuk memperlihatkan status.
+
+**Kondisi gagal:** Coba checkout tanpa mengisi nama, nomor WhatsApp, atau lokasi antar. Tunjukkan pesan validasi **“Nama, nomor WhatsApp, dan lokasi antar wajib diisi.”** Aplikasi meminta data wajib dilengkapi sebelum melanjutkan.
+
+Jika demo langsung mengalami kendala, gunakan [video demo](demo.mp4) sebagai cadangan.
+
+### Slide 6 — Pengujian dan UAT
+
+- Pengujian otomatis menggunakan Vitest mencakup autentikasi, produk, pesanan, toko, rating, admin, dan modul bersama.
+- Dokumentasi verifikasi fresh clone mencatat **84/84 tes lulus**.
+- Contoh skenario: input checkout wajib, harga produk negatif, transisi status pesanan, dan pembatasan hak akses.
+- **UAT formal belum tercatat dalam dokumentasi ini.** Jangan menyampaikan nama peserta, temuan, atau tingkat kepuasan sebelum UAT benar-benar dilakukan.
+
+Lengkapi tabel berikut setelah pengguna sasaran mencoba aplikasi:
+
+| Peserta/peran | Skenario | Hasil | Temuan dan tindak lanjut |
+| --- | --- | --- | --- |
+| Isi setelah uji | Cari menu dan checkout | Berhasil/gagal | Catat masukan nyata dan tindakan perbaikan |
+| Isi setelah uji | Penjual memproses pesanan | Berhasil/gagal | Catat masukan nyata dan tindakan perbaikan |
+
+**Catatan konsistensi:** README dan laporan verifikasi mencatat 84 tes, sementara [checklist MVP](checklist_mvp.md) mencatat 83. Jalankan `npm test` sebelum presentasi dan gunakan hasil terminal terbaru; selaraskan angka pada dokumen bila perlu.
+
+### Slide 7 — Kesimpulan
+
+KampusBite menyatukan pencarian kuliner kampus, pemesanan melalui WhatsApp, dan pengelolaan operasional toko. Fitur MVP telah diimplementasikan dan diuji otomatis. Langkah berikutnya adalah melengkapi UAT formal dengan pembeli dan penjual sasaran, lalu menindaklanjuti temuan yang diperoleh.
