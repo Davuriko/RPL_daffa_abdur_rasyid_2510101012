@@ -1,8 +1,16 @@
-const BaseUrl =
-  import.meta.env.VITE_API_URL ??
-  (typeof window !== "undefined" && window.location.pathname.includes("/kampusbite")
-    ? "/kampusbite/api"
-    : "http://localhost:4000/api");
+function resolveDefaultBaseUrl() {
+  if (typeof window === "undefined") return "http://localhost:4000/api";
+  if (window.location.pathname.includes("/kampusbite")) {
+    return "/kampusbite/api";
+  }
+  const { hostname } = window.location;
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return "http://localhost:4000/api";
+  }
+  return "/api";
+}
+
+const BaseUrl = import.meta.env.VITE_API_URL ?? resolveDefaultBaseUrl();
 
 export const TokenKey = "kampusbite_token";
 

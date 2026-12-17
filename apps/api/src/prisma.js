@@ -1,3 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 
-export const prisma = new PrismaClient();
+const globalForPrisma = globalThis;
+
+export const prisma =
+  globalForPrisma.__kampusBitePrisma ?? new PrismaClient();
+
+globalForPrisma.__kampusBitePrisma = prisma;

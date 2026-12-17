@@ -20,6 +20,9 @@ export function CreateApp() {
   app.get("/health", (_req, res) => {
     res.json({ Status: "ok" });
   });
+  app.get("/api/health", (_req, res) => {
+    res.json({ Status: "ok" });
+  });
 
   app.use("/api", ApiRouter);
   app.use(ErrorHandler);
